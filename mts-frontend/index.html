@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МТС Анализатор доступности</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2canvas для скриншотов -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">МТС</div>
+        <h1 class="title">Анализатор доступности</h1>
+    </div>
+
+    <form id="urlForm" class="url-form">
+        <input id="urlInput" type="url" placeholder="https://example.com" required />
+        <button type="submit" class="btn primary">Проверить</button>
+        <button id="clearBtn" type="button" class="btn">Очистить</button>
+    </form>
+
+    <div id="aboutBlock" class="about">
+        <h2>Что делает сервис?</h2>
+        <p>Проверяет структуру сайта, визуальные проблемы доступности и генерирует AI-рекомендации.</p>
+    </div>
+
+    <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <p>Проверяем сайт...</p>
+    </div>
+
+    <div id="result" class="hidden">
+
+        <div class="report-header">
+            <h2 id="reportTitle"></h2>
+            <button id="pdfBtn" class="btn pdf">Скачать PDF отчёт</button>
+        </div>
+
+        <div class="score-section">
+            <div class="score-card">
+                <div class="score-value" id="accessibilityScore">0</div>
+                <div class="score-label">Оценка доступности</div>
+                <div class="score-description">Общая оценка доступности сайта</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalIssues">0</div>
+                <div class="stat-label">Всего ошибок</div>
+            </div>
+            <div class="stat-card critical">
+                <div class="stat-value" id="criticalIssues">0</div>
+                <div class="stat-label">Критические</div>
+            </div>
+            <div class="stat-card medium">
+                <div class="stat-value" id="mediumIssues">0</div>
+                <div class="stat-label">Средние</div>
+            </div>
+            <div class="stat-card minor">
+                <div class="stat-value" id="minorIssues">0</div>
+                <div class="stat-label">Незначительные</div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-row">
+                <div class="chart-wrapper">
+                    <h3>Распределение по типам ошибок</h3>
+                    <canvas id="summaryChart" class="chart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Структурные vs Визуальные</h3>
+                    <canvas id="barChart" class="chart"></canvas>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-wrapper">
+                    <h3>Топ селекторов с ошибками</h3>
+                    <canvas id="selectorChart" class="chart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Распределение по тегам</h3>
+                    <canvas id="tagChart" class="chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-section">
+            <button class="accordion">
+                <span class="accordion-title">Структурные ошибки</span>
+                <span class="accordion-count" id="structuralCount">0</span>
+                <span class="accordion-icon">▼</span>
+            </button>
+            <div class="panel-acc">
+                <ul id="structuralList"></ul>
+            </div>
+
+            <button class="accordion">
+                <span class="accordion-title">Визуальные ошибки</span>
+                <span class="accordion-count" id="visualCount">0</span>
+                <span class="accordion-icon">▼</span>
+            </button>
+            <div class="panel-acc">
+                <ul id="visualList"></ul>
+            </div>
+
+            <button class="accordion">
+                <span class="accordion-title">AI рекомендации</span>
+                <span class="accordion-icon">▼</span>
+            </button>
+            <div class="panel-acc">
+                <div id="aiComment" class="ai-comment"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <button id="toTopBtn" class="to-top hidden">↑</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

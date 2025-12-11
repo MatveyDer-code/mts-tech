@@ -1,0 +1,53 @@
+services:
+
+  java-gateway:
+    build:
+      context: ./untitled1
+      dockerfile: Dockerfile
+    container_name: java-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      GO_SERVICE_URL: "http://go-service:8081"
+      PYTHON_VISUAL_URL: "http://visual-service:8082"
+      PYTHON_AI_URL: "http://ai-service:8083"
+    depends_on:
+      - go-service
+      - visual-service
+      - ai-service
+
+  go-service:
+    build:
+      context: "./MTC Hack"
+      dockerfile: Dockerfile
+    container_name: go-service
+    ports:
+      - "8081:8081"
+
+  visual-service:
+    build:
+      context: ./visual_checker
+      dockerfile: Dockerfile
+    container_name: visual-service
+    ports:
+      - "8082:8082"
+
+  ai-service:
+    build:
+      context: ./accessibility_checker
+      dockerfile: Dockerfile
+    container_name: ai-service
+    ports:
+      - "8083:8083"
+  frontend:
+    build:
+      context: ./mts-frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - java-gateway
+      - go-service
+      - visual-service
+      - ai-service
